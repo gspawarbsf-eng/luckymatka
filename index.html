@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucky Matka Guessing | Live Result, Chart & VIP Guessing</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #090d16; color: #f8fafc; line-height: 1.5; padding-bottom: 78px; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #171f33 0%, #0b1120 100%);
+      border-bottom: 2px solid #f59e0b;
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    }
+    .logo h1 { font-size: 1.18rem; color: #fbbf24; font-weight: 900; letter-spacing: 0.4px; }
+    .logo p { font-size: 0.7rem; color: #94a3b8; }
+    .admin-btn {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #090d16;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* Ticker Strip */
+    .ticker-wrap {
+      background: #78350f;
+      border-bottom: 1px solid #f59e0b;
+      color: #fef3c7;
+      padding: 6px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .ticker-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll-left 18s linear infinite;
+    }
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .container { max-width: 920px; margin: 0 auto; padding: 12px; }
+
+    /* Date Banner */
+    .date-strip {
+      background: linear-gradient(90deg, #1e293b, #0f172a, #1e293b);
+      border: 1px solid #f59e0b;
+      color: #fde68a;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    /* Contact / WhatsApp Banner */
+    .wa-banner {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+      border: 1px solid #10b981;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+    }
+    .wa-banner h2 { font-size: 0.98rem; color: #ecfdf5; margin-bottom: 10px; }
+    .wa-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .wa-btn, .call-btn {
+      text-decoration: none;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .wa-btn { background: #25D366; color: #052e16; }
+    .call-btn { background: #f8fafc; color: #0f172a; }
+
+    /* Section Header */
+    .section-title {
+      background: linear-gradient(90deg, #1e293b, #0f172a);
+      border-left: 4px solid #f59e0b;
+      padding: 9px 12px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #fbbf24;
+      margin: 18px 0 10px;
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .refresh-btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Market Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-top: 3px solid #f59e0b;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+    .market-name { font-size: 1.08rem; font-weight: 900; color: #f8fafc; text-transform: uppercase; letter-spacing: 0.5px; }
+    .market-time { font-size: 0.74rem; color: #94a3b8; margin-bottom: 8px; }
+    .result-num {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #fbbf24;
+      letter-spacing: 2px;
+      background: #090d16;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px dashed #d97706;
+      margin: 6px 0 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-weight: 800;
+    }
+    .badge-live { background: #991b1b; color: #fee2e2; }
+    .badge-done { background: #065f46; color: #d1fae5; }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: #f87171;
+      border-radius: 50%;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    /* Guessing Box */
+    .guessing-box {
+      text-align: left;
+      background: #090d16;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-size: 0.86rem;
+      border: 1px solid #1e293b;
+    }
+    .guessing-box p { margin: 5px 0; display: flex; justify-content: space-between; gap: 6px; }
+    .guessing-box span { color: #38bdf8; font-weight: 800; }
+
+    /* Rate Box */
+    .rate-box {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 16px;
+    }
+    .rate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-top: 10px; }
+    .rate-item {
+      background: #090d16;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border-left: 3px solid #10b981;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .rate-item b { color: #fbbf24; }
+
+    /* Chart Tabs & Table */
+    .chart-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .tab-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .tab-btn.active { background: #f59e0b; color: #090d16; border-color: #f59e0b; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: #111827; border-radius: 8px; overflow: hidden; font-size: 0.84rem; text-align: center; }
+    th, td { border: 1px solid #1f2937; padding: 8px 4px; }
+    th { background: #090d16; color: #fbbf24; }
+    .red-jodi { color: #f87171; font-weight: 900; }
+
+    /* Footer & Floating WA */
+    footer {
+      text-align: center;
+      padding: 18px 12px;
+      background: #030712;
+      color: #94a3b8;
+      font-size: 0.76rem;
+      margin-top: 22px;
+      border-top: 1px solid #1f2937;
+    }
+    .float-wa {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      background: #25D366;
+      color: #052e16;
+      font-weight: 900;
+      padding: 10px 16px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+      z-index: 99;
+      font-size: 0.88rem;
+    }
+
+    /* Admin Modal */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 200; overflow-y: auto; padding: 12px; }
+    .modal-content { background: #111827; max-width: 600px; margin: 10px auto; padding: 16px; border-radius: 10px; border: 1px solid #f59e0b; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #1f2937; padding-bottom: 8px; }
+    .close-btn { background: #ef4444; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; font-weight: 700; cursor: pointer; }
+    .form-group { margin-bottom: 10px; background: #090d16; padding: 10px; border-radius: 8px; border: 1px solid #1f2937; }
+    .form-group h4 { color: #fbbf24; margin-bottom: 6px; font-size: 0.92rem; }
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+    label { font-size: 0.74rem; color: #94a3b8; display: block; margin-bottom: 2px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #fff;
+      font-size: 0.84rem;
+    }
+    .action-btn {
+      width: 100%;
+      font-weight: 800;
+      padding: 11px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-top: 8px;
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn-link { background: #25D366; color: #052e16; }
+    .btn-dl { background: #38bdf8; color: #082f49; }
+    .share-box { display: none; background: #064e3b; border: 1px solid #10b981; padding: 12px; border-radius: 8px; margin-top: 12px; }
+    .share-box textarea { height: 65px; background: #022c22; color: #a7f3d0; border-color: #10b981; font-size: 0.74rem; margin: 6px 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <h1>👑 LUCKY MATKA गेसिंग</h1>
+    <p>Fastest Live Result & Daily VIP Guessing</p>
+  </div>
+  <button class="admin-btn" onclick="openAdmin()">🔒 Admin</button>
+</header>
+
+<div class="ticker-wrap">
+  <div class="ticker-text" id="noticeTicker"></div>
+</div>
+
+<div class="container">
+  <div class="date-strip" id="todayDateBanner"></div>
+
+  <div class="wa-banner">
+    <h2>📲 डायरेक्ट VIP गेसिंग व चार्ट अपडेट के लिए जुड़ें</h2>
+    <div class="wa-links">
+      <a class="wa-btn" href="https://wa.me/919970054048?text=Hello%20Lucky%20Matka%20Guessing" target="_blank">💬 WhatsApp: 9970054048</a>
+      <a class="wa-btn" href="https://wa.me/917297014610?text=Hello%20Lucky%20Matka%20Guessing" target="_blank">💬 WhatsApp: 7297014610</a>
+      <a class="call-btn" href="tel:+919970054048">📞 Call: 9970054048</a>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span>⚡ SATTA MATKA LIVE RESULT</span>
+    <button class="refresh-btn" onclick="location.reload()">🔄 Refresh</button>
+  </div>
+  <div class="grid" id="live-results-grid"></div>
+
+  <div class="section-title">
+    <span>🎯 आज का स्पेशल गेसिंग (DAILY GUESSING)</span>
+  </div>
+  <div class="grid" id="guessing-grid"></div>
+
+  <div class="rate-box">
+    <h3 style="color:#fbbf24; font-size:0.98rem;">💰 आज का बाजार रेट चार्ट (GAME RATE LIST)</h3>
+    <div class="rate-grid">
+      <div class="rate-item"><span>Single Ank (सिंगल)</span><b>10 का 95</b></div>
+      <div class="rate-item"><span>Jodi (जोड़ी)</span><b>10 का 950</b></div>
+      <div class="rate-item"><span>Single Pana (SP)</span><b>10 का 1500</b></div>
+      <div class="rate-item"><span>Double Pana (DP)</span><b>10 का 3000</b></div>
+      <div class="rate-item"><span>Triple Pana (TP)</span><b>10 का 7000</b></div>
+      <div class="rate-item"><span>Half Sangam</span><b>10 का 10000</b></div>
+      <div class="rate-item"><span>Full Sangam</span><b>10 का 100000</b></div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span>📊 JODI & PANEL RECORD CHART</span>
+  </div>
+  <div class="chart-tabs" id="chart-tabs"></div>
+  <div class="table-wrap" id="chart-container"></div>
+</div>
+
+<footer>
+  <p><strong>DISCLAIMER:</strong> यह वेबसाइट केवल मनोरंजन और अंकगणितीय (Numerology) जानकारी के उद्देश्य से बनाई गई है। किसी भी वित्तीय जोखिम के लिए आप स्वयं जिम्मेदार होंगे।</p>
+  <p style="margin-top:8px;">© 2026 Lucky Matka Guessing | WhatsApp: +91 9970054048, +91 7297014610</p>
+  <p style="margin-top:10px;"><button class="admin-btn" onclick="openAdmin()">🔒 Admin Login</button></p>
+</footer>
+
+<a class="float-wa" href="https://wa.me/919970054048?text=Hello%20Lucky%20Matka" target="_blank">💬 WhatsApp Chat</a>
+
+<!-- Admin Modal -->
+<div class="modal" id="adminModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 style="color:#fbbf24;">🔒 Easy Daily Update Panel</h3>
+      <button class="close-btn" onclick="closeAdmin()">X बंद करें</button>
+    </div>
+    <div id="loginBox">
+      <p style="margin-bottom:8px; font-size:0.88rem;">Admin पासवर्ड डालें (Default: <b>lucky786</b>):</p>
+      <input type="password" id="adminPass" placeholder="पासवर्ड लिखें..." />
+      <button class="action-btn" style="background:#f59e0b; color:#090d16;" onclick="checkLogin()">Login करें</button>
+    </div>
+    <div id="editorBox" style="display:none;">
+      <div class="form-group">
+        <h4>📢 मुख्य सूचना (Running Notice Strip)</h4>
+        <input id="noticeInput" placeholder="आज की मुख्य सूचना लिखें..." />
+      </div>
+      <div id="adminFields"></div>
+
+      <button class="action-btn btn-link" onclick="generateLiveLink()">⚡ 1. Save & Generate Live WhatsApp Link (बिना अपलोड)</button>
+
+      <div class="share-box" id="shareBox">
+        <p style="font-size:0.84rem; color:#ecfdf5; font-weight:700;">✅ नया लाइव लिंक तैयार है! इसे कॉपी करके WhatsApp पर भेजें:</p>
+        <textarea id="generatedUrl" readonly></textarea>
+        <div class="input-row">
+          <button class="action-btn" style="background:#10b981; color:#022c22; margin-top:0;" onclick="copyLiveLink()">📋 लिंक कॉपी करें</button>
+          <a id="waShareDirect" href="#" target="_blank" class="action-btn" style="background:#25D366; color:#052e16; margin-top:0;">📲 WhatsApp भेजें</a>
+        </div>
+      </div>
+
+      <button class="action-btn btn-dl" onclick="downloadUpdatedHTML()">💾 2. Download Updated index.html</button>
+    </div>
+  </div>
+</div>
+
+<script id="app-data" type="application/json">
+{
+  "notice": "👑 LUCKY MATKA गेसिंग में आपका स्वागत है | सभी 7 बाजारों के सबसे तेज़ Live Result और आज की स्पेशल गेसिंग के लिए WhatsApp करें: 9970054048 / 7297014610 🔥",
+  "markets": [
+    { "id": "shridevi", "name": "Shridevi", "time": "11:35 AM - 12:35 PM", "result": "***-**-***", "status": "LIVE", "otc": "1 - 3 - 6 - 8", "jodi": "13, 16, 38, 86", "pana": "137, 259, 468" },
+    { "id": "timebazar", "name": "Time Bazar", "time": "01:00 PM - 02:00 PM", "result": "***-**-***", "status": "LIVE", "otc": "2 - 4 - 7 - 9", "jodi": "24, 29, 47, 79", "pana": "248, 135, 360" },
+    { "id": "milanday", "name": "Milan Day", "time": "03:00 PM - 05:00 PM", "result": "***-**-***", "status": "LIVE", "otc": "0 - 3 - 5 - 8", "jodi": "05, 35, 58, 80", "pana": "140, 230, 578" },
+    { "id": "kalyan", "name": "Kalyan", "time": "04:15 PM - 06:15 PM", "result": "***-**-***", "status": "LIVE", "otc": "1 - 4 - 6 - 9", "jodi": "14, 19, 46, 94", "pana": "149, 257, 360" },
+    { "id": "shridevinight", "name": "Shridevi Night", "time": "07:00 PM - 08:00 PM", "result": "***-**-***", "status": "LIVE", "otc": "2 - 5 - 7 - 0", "jodi": "25, 50, 72, 07", "pana": "127, 348, 250" },
+    { "id": "milannight", "name": "Milan Night", "time": "09:00 PM - 11:00 PM", "result": "***-**-***", "status": "LIVE", "otc": "3 - 4 - 8 - 9", "jodi": "34, 39, 48, 83", "pana": "139, 459, 260" },
+    { "id": "mainbazar", "name": "Main Bazar", "time": "09:35 PM - 12:05 AM", "result": "***-**-***", "status": "LIVE", "otc": "1 - 2 - 6 - 7", "jodi": "16, 26, 62, 71", "pana": "129, 349, 259" }
+  ]
+}
+</script>
+
+<script>
+  const todayStr = new Date().toLocaleDateString('hi-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('todayDateBanner').textContent = `📅 ${todayStr} | आज का ताज़ा रिज़ल्ट और स्पेशल गेसिंग`;
+
+  let appState = JSON.parse(document.getElementById('app-data').textContent);
+
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    const encodedData = urlParams.get('data');
+    if (encodedData) {
+      const parsed = JSON.parse(decodeURIComponent(escape(atob(encodedData))));
+      if (parsed.n) appState.notice = parsed.n;
+      if (Array.isArray(parsed.m)) {
+        parsed.m.forEach((item, idx) => {
+          if (appState.markets[idx]) {
+            appState.markets[idx].result = item[0];
+            appState.markets[idx].status = item[1];
+            appState.markets[idx].otc = item[2];
+            appState.markets[idx].jodi = item[3];
+            appState.markets[idx].pana = item[4];
+          }
+        });
+      }
+    }
+  } catch (e) { console.log('Default state loaded'); }
+
+  let activeChart = appState.markets[0].id;
+
+  function renderAll() {
+    document.getElementById('noticeTicker').textContent = appState.notice;
+    const resGrid = document.getElementById('live-results-grid');
+    const guessGrid = document.getElementById('guessing-grid');
+    const tabs = document.getElementById('chart-tabs');
+
+    resGrid.innerHTML = '';
+    guessGrid.innerHTML = '';
+    tabs.innerHTML = '';
+
+    appState.markets.forEach(m => {
+      const isLive = m.status === 'LIVE';
+      const badgeHtml = isLive
+        ? `<span class="badge badge-live"><span class="live-dot"></span> LIVE</span>`
+        : `<span class="badge badge-done">✅ RESULT OUT</span>`;
+
+      resGrid.innerHTML += `
+        <div class="card">
+          <div class="market-name">${m.name}</div>
+          <div class="market-time">${m.time}</div>
+          <div class="result-num">${m.result}</div>
+          ${badgeHtml}
+        </div>`;
+
+      guessGrid.innerHTML += `
+        <div class="card">
+          <div class="market-name" style="color:#fbbf24;">${m.name} Guessing</div>
+          <div class="guessing-box">
+            <p><b>🔥 OTC अंक:</b> <span>${m.otc}</span></p>
+            <p><b>💎 Strong Jodi:</b> <span>${m.jodi}</span></p>
+            <p><b>🎲 Support Pana:</b> <span>${m.pana}</span></p>
+          </div>
+        </div>`;
+
+      tabs.innerHTML += `<button class="tab-btn ${activeChart === m.id ? 'active' : ''}" onclick="selectChart('${m.id}')">${m.name}</button>`;
+    });
+
+    renderChart();
+  }
+
+  function selectChart(id) { activeChart = id; renderAll(); }
+
+  function renderChart() {
+    const m = appState.markets.find(x => x.id === activeChart);
+    const currentJodi = m.result.includes('*') ? '**' : (m.result.split('-')[1] || '**');
+    const sampleRows = [
+      ['Mon', '14', '29', '68', '45', '80', currentJodi],
+      ['Tue', '52', '77', '19', '83', '24', '**'],
+      ['Wed', '38', '61', '05', '44', '72', '**'],
+      ['Thu', '90', '27', '58', '13', '66', '**'],
+      ['Fri', '73', '84', '31', '95', '20', '**'],
+      ['Sat', '41', '69', '82', '07', '33', '**']
+    ];
+    let html = `<h4 style="margin-bottom:8px; color:#38bdf8; font-size:0.9rem;">${m.name} - Weekly Jodi & Panel Chart</h4>
+    <table><tr><th>Day</th><th>Wk 1</th><th>Wk 2</th><th>Wk 3</th><th>Wk 4</th><th>Wk 5</th><th>Current</th></tr>`;
+    sampleRows.forEach(r => {
+      html += `<tr><td><b>${r[0]}</b></td>` + r.slice(1).map(v => {
+        const isRed = v !== '**' && (v[0] === v[1] || Math.abs(v[0] - v[1]) === 5);
+        return `<td class="${isRed ? 'red-jodi' : ''}">${v}</td>`;
+      }).join('') + `</tr>`;
+    });
+    html += `</table>`;
+    document.getElementById('chart-container').innerHTML = html;
+  }
+
+  function openAdmin() { document.getElementById('adminModal').style.display = 'block'; }
+  function closeAdmin() { document.getElementById('adminModal').style.display = 'none'; }
+
+  function checkLogin() {
+    if (document.getElementById('adminPass').value === 'lucky786') {
+      document.getElementById('loginBox').style.display = 'none';
+      document.getElementById('editorBox').style.display = 'block';
+      document.getElementById('noticeInput').value = appState.notice;
+      buildAdminFields();
+    } else {
+      alert('गलत पासवर्ड! सही पासवर्ड lucky786 डालें।');
+    }
+  }
+
+  function buildAdminFields() {
+    const container = document.getElementById('adminFields');
+    container.innerHTML = '';
+    appState.markets.forEach((m, i) => {
+      container.innerHTML += `
+        <div class="form-group">
+          <h4>${m.name}</h4>
+          <div class="input-row">
+            <div><label>Live Result:</label><input id="res_${i}" value="${m.result}"></div>
+            <div><label>Status:</label>
+              <select i
